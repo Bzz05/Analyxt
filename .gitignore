@@ -1,0 +1,54 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+*.env
+!.env.example
+!.env.local.example
+.venv
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.coverage
+
+# Node.js
+node_modules/
+.next/
+out/
+.vercel
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db:w
+
+
+# Secrets
+secrets/
+*.pem
+*.key
+
+
+analyxt-model-lab
+dataset.jsonl

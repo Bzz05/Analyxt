@@ -1,0 +1,9 @@
+runpod
+vllm
+torch
+transformers
+accelerate
+huggingface-hub
+sentence-transformers
+bitsandbytes
+pydantic

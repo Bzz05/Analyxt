@@ -1,0 +1,35 @@
+FROM vllm/vllm-openai:v0.6.3 AS models
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt
+
+ARG HF_TOKEN
+COPY download_model.py .
+RUN HF_TOKEN=${HF_TOKEN} python3 download_model.py
+
+RUN python3 -c "\
+from sentence_transformers import CrossEncoder; \
+CrossEncoder('cross-encoder/ms-marco-MiniLM-L-6-v2')"
+
+
+FROM models AS app
+
+WORKDIR /app
+
+COPY config/ ./config/
+COPY handler.py .
+
+ENV MODEL_NAME=your-model-repo/ \
+    MODEL_CACHE_DIR=/app/model_cache \
+    GPU_MEMORY_UTILIZATION=0.85 \
+    MAX_MODEL_LEN=8192 \
+    MAX_TOKENS=1000 \
+    QUANTIZATION=compressed-tensors \
+    PYTHONUNBUFFERED=1 \
+    CUDA_VISIBLE_DEVICES=0
+
+ENTRYPOINT []
+CMD ["python3", "-u", "handler.py"]
